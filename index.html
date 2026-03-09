@@ -12,9 +12,7 @@ margin:20px;
 background:#f4f4f4;
 }
 
-h2{
-text-align:center;
-}
+h2{text-align:center;}
 
 input,button{
 width:100%;
@@ -31,13 +29,13 @@ margin-bottom:15px;
 box-shadow:0 2px 5px rgba(0,0,0,0.1);
 }
 
-canvas{
-margin-top:20px;
-}
-
 .stat{
 font-size:18px;
 margin:4px 0;
+}
+
+canvas{
+margin-top:20px;
 }
 </style>
 </head>
@@ -47,6 +45,7 @@ margin:4px 0;
 <h2>Gig Work Tracker</h2>
 
 <div class="card">
+
 <input id="date" type="date">
 <input id="start" type="time">
 <input id="end" type="time">
@@ -57,19 +56,22 @@ margin:4px 0;
 <input id="insurance" type="number" placeholder="Insurance Cost (£)">
 <input id="income" type="number" placeholder="Gross Income (£)">
 
-<button onclick="addEntry()">Add Entry</button>
+<button onclick="addEntry()">Save Day</button>
+
 </div>
 
 <div class="card">
-<h3>Stats</h3>
+<h3>Statistics</h3>
 <div id="stats"></div>
 </div>
 
 <div class="card">
+<h3>Daily Income</h3>
 <canvas id="incomeChart"></canvas>
 </div>
 
 <div class="card">
+<h3>Daily Trips</h3>
 <canvas id="tripChart"></canvas>
 </div>
 
@@ -156,9 +158,11 @@ let tripChart
 
 function drawCharts(){
 
-let labels=entries.map(e=>e.date)
-let incomeData=entries.map(e=>e.income)
-let tripData=entries.map(e=>e.trips)
+let sorted=[...entries].sort((a,b)=>new Date(a.date)-new Date(b.date))
+
+let labels=sorted.map(e=>e.date)
+let incomeData=sorted.map(e=>e.income)
+let tripData=sorted.map(e=>e.trips)
 
 if(incomeChart) incomeChart.destroy()
 if(tripChart) tripChart.destroy()
@@ -173,6 +177,9 @@ datasets:[{
 label:"Income (£)",
 data:incomeData
 }]
+},
+options:{
+responsive:true
 }
 })
 
@@ -186,6 +193,9 @@ datasets:[{
 label:"Trips",
 data:tripData
 }]
+},
+options:{
+responsive:true
 }
 })
 
